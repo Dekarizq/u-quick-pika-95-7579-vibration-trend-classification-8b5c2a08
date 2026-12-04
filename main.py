@@ -186,6 +186,15 @@ def find_onset(ct, cy, long_horizon=False, spike_peak=None, st=None, sm=None):
                 seg = [sm[k] for k in range(len(st)) if ct[j] + 5 <= st[k] <= ct[j] + 20]
                 if len(seg) >= 3 and min(seg) < B + 0.3 * sig:
                     continue
+            if st is not None and sm is not None:
+                bj = j
+                while bj > 1 and ct[j] - ct[bj - 1] <= 2.0:
+                    kk = bj - 3
+                    if kk < 0 or sm[kk] < B + 0.8 * sig:
+                        break
+                    bj -= 1
+                if bj < j:
+                    return (ct[bj] + ct[bj - 1]) / 2
             return (ct[j] + ct[j - 1]) / 2
     return None
 def main():
